@@ -21,6 +21,7 @@ messages:
   no-permission: "<red>You don't have permission to execute that command!"
   alerts-enabled: "%prefix% <gray>Vulcan Velocity alerts <green>enabled<gray>!"
   alerts-disabled: "%prefix% <gray>Vulcan Velocity alerts <red>disabled<gray>!"
+  config-reloaded: "%prefix% <gray>Configuration <green>reloaded<gray>!"
 
 settings:
   dont-send-alerts-to-same-server: true

@@ -26,6 +26,7 @@ public final class Config {
     public static String PREFIX;
     public static String ALERTS_ENABLED;
     public static String ALERTS_DISABLED;
+    public static String CONFIG_RELOADED;
     public static List<String> ALERTS_HOVER_FORMAT;
 
     public static boolean DONT_SEND_ALERTS_TO_SAME_SERVER;
@@ -40,6 +41,7 @@ public final class Config {
     private static final String DEFAULT_NO_PERMISSION = "<red>You don't have permission to execute that command!";
     private static final String DEFAULT_ALERTS_ENABLED = "%prefix% <gray>Vulcan Velocity alerts <green>enabled<gray>!";
     private static final String DEFAULT_ALERTS_DISABLED = "%prefix% <gray>Vulcan Velocity alerts <red>disabled<gray>!";
+    private static final String DEFAULT_CONFIG_RELOADED = "%prefix% <gray>Configuration <green>reloaded<gray>!";
     private static final String DEFAULT_CLICK_COMMAND = "server %server%";
     private static final List<String> DEFAULT_HOVER_FORMAT = List.of(
             "<gray>Ping: <red>%ping% <dark_gray>| <gray>TPS: <red>%tps% <dark_gray>| <gray>Version: <red>%client-version%",
@@ -91,6 +93,7 @@ public final class Config {
             ALERTS_FORMAT = configuration.node("alerts", "format").getString(DEFAULT_ALERTS_FORMAT);
             ALERTS_ENABLED = configuration.node("messages", "alerts-enabled").getString(DEFAULT_ALERTS_ENABLED);
             ALERTS_DISABLED = configuration.node("messages", "alerts-disabled").getString(DEFAULT_ALERTS_DISABLED);
+            CONFIG_RELOADED = configuration.node("messages", "config-reloaded").getString(DEFAULT_CONFIG_RELOADED);
             NO_PERMISSION = configuration.node("messages", "no-permission").getString(DEFAULT_NO_PERMISSION);
             PUNISHMENT_FORMAT = configuration.node("punishments", "format").getString(DEFAULT_PUNISHMENT_FORMAT);
             ALERTS_CLICK_COMMAND = configuration.node("alerts", "click-command").getString(DEFAULT_CLICK_COMMAND);
@@ -120,6 +123,7 @@ public final class Config {
         ALERTS_FORMAT = DEFAULT_ALERTS_FORMAT;
         ALERTS_ENABLED = DEFAULT_ALERTS_ENABLED;
         ALERTS_DISABLED = DEFAULT_ALERTS_DISABLED;
+        CONFIG_RELOADED = DEFAULT_CONFIG_RELOADED;
         NO_PERMISSION = DEFAULT_NO_PERMISSION;
         PUNISHMENT_FORMAT = DEFAULT_PUNISHMENT_FORMAT;
         ALERTS_CLICK_COMMAND = DEFAULT_CLICK_COMMAND;
