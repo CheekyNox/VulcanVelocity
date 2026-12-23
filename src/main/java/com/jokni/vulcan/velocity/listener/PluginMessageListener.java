@@ -23,12 +23,21 @@ public class PluginMessageListener {
 
         event.setResult(PluginMessageEvent.ForwardResult.handled());
 
-        ByteArrayDataInput input = ByteStreams.newDataInput(event.getData());
-        String subCommand = input.readUTF();
+        byte[] data = event.getData();
+        if (data.length == 0) {
+            return;
+        }
 
-        switch (subCommand) {
-            case "alert" -> instance.getAlertManager().handleAlert((ServerConnection) event.getSource(), input);
-            case "punishment" -> instance.getAlertManager().handlePunishment((ServerConnection) event.getSource(), input);
+        try {
+            ByteArrayDataInput input = ByteStreams.newDataInput(data);
+            String subCommand = input.readUTF();
+
+            switch (subCommand) {
+                case "alert" -> instance.getAlertManager().handleAlert((ServerConnection) event.getSource(), input);
+                case "punishment" -> instance.getAlertManager().handlePunishment((ServerConnection) event.getSource(), input);
+            }
+        } catch (IllegalStateException e) {
+            instance.getLogger().warn("Received malformed plugin message on vulcan:bungee channel.", e);
         }
     }
 }

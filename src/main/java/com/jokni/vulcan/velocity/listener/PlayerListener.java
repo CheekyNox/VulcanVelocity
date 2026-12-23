@@ -14,12 +14,12 @@ public class PlayerListener {
         Player player = event.getPlayer();
 
         if (player.hasPermission("vulcanvelocity.alerts") && Config.ENABLE_ALERTS_ON_JOIN) {
-            VulcanVelocity.getInstance().getAlertManager().toggleAlerts(player);
+            VulcanVelocity.getInstance().getAlertManager().enableAlerts(player);
         }
     }
 
     @Subscribe
     public void onDisconnect(DisconnectEvent event) {
-        VulcanVelocity.getInstance().getAlertManager().getAlertsEnabled().remove(event.getPlayer());
+        VulcanVelocity.getInstance().getAlertManager().disableAlerts(event.getPlayer());
     }
 }
