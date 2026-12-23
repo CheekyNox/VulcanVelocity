@@ -25,5 +25,7 @@ messages:
 settings:
   dont-send-alerts-to-same-server: true
   enable-alerts-on-join: true
+  ignored-servers:
+    - "auth"
 
 config-version-do-not-touch: 2.1

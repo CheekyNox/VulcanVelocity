@@ -1,12 +1,12 @@
 package com.jokni.vulcan.velocity.command;
 
+import com.jokni.vulcan.velocity.VulcanVelocity;
+import com.jokni.vulcan.velocity.alert.AlertManager;
+import com.jokni.vulcan.velocity.config.Config;
+import com.jokni.vulcan.velocity.util.MessageFormatter;
 import com.velocitypowered.api.command.RawCommand;
 import com.velocitypowered.api.proxy.Player;
 import net.kyori.adventure.text.Component;
-import com.jokni.vulcan.velocity.VulcanVelocity;
-import com.jokni.vulcan.velocity.config.Config;
-import com.jokni.vulcan.velocity.alert.AlertManager;
-import net.kyori.adventure.text.minimessage.MiniMessage;
 
 public class AlertsCommand implements RawCommand {
 
@@ -17,19 +17,18 @@ public class AlertsCommand implements RawCommand {
             return;
         }
 
-        AlertManager alertManager = VulcanVelocity.getInstance().getAlertManager();
+        if (!player.hasPermission("vulcanvelocity.alerts")) {
+            player.sendMessage(MessageFormatter.format(Config.NO_PERMISSION));
+            return;
+        }
 
+        AlertManager alertManager = VulcanVelocity.getInstance().getAlertManager();
         boolean alertsEnabled = alertManager.toggleAlerts(player);
 
         if (alertsEnabled) {
-            player.sendMessage(MiniMessage.miniMessage().deserialize(Config.ALERTS_ENABLED.replace("%prefix%", Config.PREFIX)));
+            player.sendMessage(MessageFormatter.format(Config.ALERTS_ENABLED));
         } else {
-            player.sendMessage(MiniMessage.miniMessage().deserialize(Config.ALERTS_DISABLED.replace("%prefix%", Config.PREFIX)));
+            player.sendMessage(MessageFormatter.format(Config.ALERTS_DISABLED));
         }
-    }
-
-    @Override
-    public boolean hasPermission(RawCommand.Invocation invocation) {
-        return invocation.source().hasPermission("vulcanvelocity.alerts");
     }
 }
